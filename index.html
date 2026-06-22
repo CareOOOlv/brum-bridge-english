@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Brum Bridge English</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">中文导航 · English practice · Birmingham MSc</p>
+          <h1>Brum Bridge English</h1>
+        </div>
+        <div class="progress-box" aria-live="polite">
+          <span id="progressCount">0</span>
+          <small>已完成小任务</small>
+        </div>
+      </header>
+
+      <section class="scene-banner" aria-label="Birmingham arrival and study scene">
+        <img src="./assets/brindleyplace-real.png" alt="伯明翰 Brindleyplace 运河、红砖建筑和窄船实拍照片">
+        <div class="today-card">
+          <span>当前模块</span>
+          <strong id="todayFocus">临行前准备</strong>
+        </div>
+      </section>
+
+      <nav class="tabs" aria-label="学习章节">
+        <button class="tab is-active" data-view="prepare" type="button">临行前</button>
+        <button class="tab" data-view="life" type="button">生活篇</button>
+        <button class="tab" data-view="study" type="button">学习篇</button>
+        <button class="tab" data-view="travel" type="button">假期旅行</button>
+        <button class="tab" data-view="practice" type="button">英语练习</button>
+        <button class="tab" data-view="sources" type="button">资料来源</button>
+      </nav>
+
+      <div class="study-meter" aria-live="polite">
+        <div>
+          <span id="stepLabel">1 / 3</span>
+          <strong id="stepName">证件、eVisa 与入境材料</strong>
+        </div>
+        <div class="meter-track"><span id="meterFill"></span></div>
+      </div>
+
+      <main>
+        <section id="chapterView" class="view is-active">
+          <aside class="side-panel">
+            <div class="panel-heading">
+              <div>
+                <p id="chapterKicker" class="eyebrow">Before departure</p>
+                <h2 id="chapterTitle">临行前</h2>
+              </div>
+            </div>
+            <div id="moduleList" class="scene-list"></div>
+          </aside>
+
+          <section class="practice-panel" aria-live="polite">
+            <div class="practice-header">
+              <div>
+                <p id="moduleMeta" class="eyebrow"></p>
+                <h2 id="moduleTitle"></h2>
+              </div>
+              <button id="markModule" class="primary-button" type="button">完成小任务</button>
+            </div>
+
+            <p id="moduleSummary" class="context"></p>
+
+            <div class="bilingual-grid">
+              <article class="lesson-card">
+                <h3>中文先懂</h3>
+                <p id="moduleZh"></p>
+              </article>
+              <article class="lesson-card">
+                <h3>Easy English</h3>
+                <p id="moduleEasy"></p>
+                <button id="playEasy" type="button">朗读</button>
+              </article>
+            </div>
+
+            <section id="deepDiveSection" class="deep-dive-section">
+              <div class="quiz-top">
+                <h3>详细教学</h3>
+                <span>Step-by-step</span>
+              </div>
+              <div id="deepDiveList" class="deep-dive-list"></div>
+            </section>
+
+            <div class="fact-list" id="factList"></div>
+
+            <section class="task-panel">
+              <div>
+                <p class="eyebrow">Today task</p>
+                <h3 id="taskTitle"></h3>
+                <p id="taskText"></p>
+              </div>
+              <textarea id="taskDraft" rows="5" spellcheck="true" aria-label="小任务草稿"></textarea>
+              <div class="writing-actions">
+                <span id="taskWords">0 words</span>
+                <button id="saveTask" type="button">保存草稿</button>
+              </div>
+            </section>
+
+            <section class="phrase-section">
+              <div class="quiz-top">
+                <h3>能直接用的句子</h3>
+                <button id="playPhraseSet" type="button">全部朗读</button>
+              </div>
+              <div id="phraseSet" class="phrase-strip"></div>
+            </section>
+          </section>
+        </section>
+
+        <section id="practiceView" class="view">
+          <aside class="side-panel">
+            <h2>场景跟练</h2>
+            <select id="sceneFilter" aria-label="筛选场景">
+              <option value="all">全部</option>
+              <option value="prepare">临行前</option>
+              <option value="life">生活</option>
+              <option value="study">学习</option>
+              <option value="travel">旅行</option>
+            </select>
+            <div id="sceneList" class="scene-list"></div>
+          </aside>
+
+          <section class="practice-panel" aria-live="polite">
+            <section class="training-panel">
+              <div class="quiz-top">
+                <div>
+                  <p class="eyebrow">6-week routine</p>
+                  <h2>英语训练路径</h2>
+                </div>
+                <select id="weekSelect" aria-label="选择训练周">
+                  <option value="0">Week 1</option>
+                  <option value="1">Week 2</option>
+                  <option value="2">Week 3</option>
+                  <option value="3">Week 4</option>
+                  <option value="4">Week 5</option>
+                  <option value="5">Week 6</option>
+                </select>
+              </div>
+              <div id="weekPlan" class="week-plan"></div>
+            </section>
+
+            <div class="practice-header">
+              <div>
+                <p id="sceneMeta" class="eyebrow"></p>
+                <h2 id="sceneTitle"></h2>
+              </div>
+              <button id="markScene" class="primary-button" type="button">完成场景</button>
+            </div>
+            <p id="sceneContext" class="context"></p>
+            <div class="audio-tools">
+              <button id="playDialogue" type="button">朗读对话</button>
+              <button id="stopAudio" type="button">停止</button>
+              <label>
+                速度
+                <input id="speechRate" type="range" min="0.72" max="1.05" step="0.03" value="0.86">
+              </label>
+            </div>
+            <div id="dialogueBox" class="dialogue-box"></div>
+            <div class="shadow-box">
+              <div>
+                <p class="eyebrow">跟读句</p>
+                <strong id="shadowLine"></strong>
+              </div>
+              <button id="playLine" type="button">朗读这一句</button>
+            </div>
+            <section class="quiz-box">
+              <div class="quiz-top">
+                <h3>Quick Check</h3>
+                <span id="quizResult"></span>
+              </div>
+              <p id="quizPrompt"></p>
+              <div id="quizOptions" class="quiz-options"></div>
+            </section>
+          </section>
+        </section>
+
+        <section id="sourcesView" class="view">
+          <section class="practice-panel">
+            <p class="eyebrow">Source notes</p>
+            <h2>资料来源与复查清单</h2>
+            <p class="context">物价、签证、学校日期和交通信息会变化。临行前 2-4 周建议重新打开这些链接核对一次。</p>
+            <div id="sourceList" class="source-list"></div>
+          </section>
+        </section>
+      </main>
+
+      <div class="touch-actions" aria-label="触屏学习操作">
+        <button id="prevItem" type="button">上一张</button>
+        <button id="listenItem" type="button">朗读</button>
+        <button id="nextItem" type="button">下一张</button>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
